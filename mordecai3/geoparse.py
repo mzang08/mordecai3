@@ -3,7 +3,7 @@ import os
 import re
 
 import numpy as np
-import pkg_resources
+from importlib import resources
 import spacy
 import torch
 from torch.utils.data import DataLoader
@@ -190,10 +190,10 @@ class Geoparser:
             except:
                 ConnectionError("Could not locate Elasticsearch. Are you sure it's running?")
         if not model_path:
-            model_path = pkg_resources.resource_filename("mordecai3", "assets/mordecai_2024-06-04.pt")
+             model_path = resources.files("mordecai3") / "assets/mordecai_2024-06-04.pt"
         self.model = load_model(model_path)
         if not geo_asset_path:
-            geo_asset_path = pkg_resources.resource_filename("mordecai3", "assets/")
+            geo_asset_path = resources.files("mordecai3") / "assets/"
         self.hierarchy = load_hierarchy(geo_asset_path)
         self.event_geoparse = event_geoparse
         if event_geoparse:
